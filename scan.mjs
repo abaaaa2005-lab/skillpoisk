@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {Readable} from 'node:stream';
 import {createGunzip} from 'node:zlib';
 import {GUARD} from './rules.mjs';
-const TOKEN=process.env.GITHUB_TOKEN||'',MAX=+process.env.MAX||400,SECS=+process.env.SECS||1500,T0=Date.now(),VER=1;
+const TOKEN=process.env.GITHUB_TOKEN||'',MAX=+process.env.MAX||400,SECS=+process.env.SECS||1500,T0=Date.now(),VER=2;
 const read=(f,d)=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch{return d}};
 const repos=read('repos.json',[]),state=read('state.json',{v:VER,r:{}});let bad=read('bad.json',[]);
 if(state.v!==VER){state.v=VER;for(const x of Object.values(state.r))x.h=''}
